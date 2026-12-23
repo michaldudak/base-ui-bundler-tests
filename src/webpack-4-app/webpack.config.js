@@ -2,6 +2,10 @@ const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 const baseUiReactPath = path.dirname(require.resolve('@base-ui/react/package.json'));
+const prehydrationStub = path.join(
+  baseUiReactPath,
+  'internals/prehydrationScript.stub.js',
+);
 
 module.exports = {
   entry: './src/index.tsx',
@@ -21,14 +25,8 @@ module.exports = {
   },
   resolve: {
     alias: {
-      '#prehydration/slider/thumb': path.join(
-        baseUiReactPath,
-        'slider/thumb/prehydrationScript.stub.js',
-      ),
-      '#prehydration/tabs/indicator': path.join(
-        baseUiReactPath,
-        'tabs/indicator/prehydrationScript.stub.js',
-      ),
+      '#prehydration/slider/thumb': prehydrationStub,
+      '#prehydration/tabs/indicator': prehydrationStub,
     },
     extensions: ['.ts', '.tsx', '.js', '.jsx'],
   },
